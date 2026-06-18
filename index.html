@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Tree Plantation Drives | CSP 2025-2026 | GATES ECE</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',Arial,sans-serif;
+}
+
+body{
+overflow-x:hidden;
+background:linear-gradient(to bottom, #0d462b, #1a5c35, #2d7a4a);
+color:white;
+}
+
+/* FALLING LEAVES */
+.leaf{
+position:absolute;
+top:-50px;
+width:15px;
+height:15px;
+background:linear-gradient(45deg, #2d7a4a, #1a5c35);
+border-radius:0 50% 0 50%;
+animation:fall linear infinite;
+z-index:1000;
+opacity:0.8;
+pointer-events:none;
+}
+
+@keyframes fall{
+0%{top:-50px;transform:rotate(0deg) scale(1);opacity:0.8;}
+100%{top:110vh;transform:rotate(360deg) scale(1);opacity:0.2;}
+}
+
+/* HERO */
+.hero{
+text-align:center;
+padding:80px 20px;
+background:linear-gradient(to bottom, rgba(13,70,43,0.9), rgba(26,92,53,0.8));
+position:relative;
+}
+
+.hero h1{
+font-size:56px;
+color:#a8ffb0;
+margin-bottom:15px;
+animation:glow 2s ease-in-out infinite;
+}
+
+.hero p{
+font-size:24px;
+color:#9cff9c;
+margin-bottom:10px;
+}
+
+.hero .dept{
+font-size:18px;
+color:#98ff98;
+margin-top:5px;
+}
+
+@keyframes glow{
+0%,100%{text-shadow:0 0 20px rgba(0,255,120,0.8);}
+50%{text-shadow:0 0 40px rgba(0,255,120,1);}
+}
+
+/* NAVIGATION */
+.nav{
+position:sticky;
+top:0;
+background:rgba(8,57,35,0.95);
+padding:15px;
+z-index:500;
+display:flex;
+justify-content:center;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.nav a{
+color:white;
+text-decoration:none;
+padding:10px 20px;
+border-radius:10px;
+transition:0.3s;
+}
+
+.nav a:hover{
+background:rgba(124,252,0,0.7);
+transform:translateY(-3px);
+}
+
+/* SECTIONS */
+.section{
+width:90%;
+margin:40px auto;
+background:rgba(255,255,255,0.1);
+padding:35px;
+border-radius:20px;
+}
+
+.section h2{
+color:#98ff98;
+font-size:36px;
+margin-bottom:20px;
+text-align:center;
+}
+
+.section p{
+font-size:18px;
+line-height:1.8;
+margin-bottom:15px;
+}
+
+/* BUTTONS */
+.btn-group{
+display:flex;
+justify-content:center;
+gap:20px;
+margin:30px 0;
+flex-wrap:wrap;
+}
+
+.btn{
+background:rgba(124,252,0,0.8);
+color:white;
+padding:15px 35px;
+border-radius:12px;
+text-decoration:none;
+font-size:18px;
+transition:0.3s;
+display:inline-block;
+}
+
+.btn:hover{
+background:rgba(124,252,0,1);
+transform:translateY(-5px);
+box-shadow:0 10px 20px rgba(0,255,120,0.4);
+}
+
+/* VIDEO SCROLLING SLIDER (HORIZONTAL) */
+.video-gallery{
+width:90%;
+margin:40px auto;
+}
+
+.video-gallery h2{
+text-align:center;
+margin-bottom:25px;
+color:#9cff9c;
+}
+
+.slider{
+position:relative;
+overflow:hidden;
+border-radius:20px;
+box-shadow:0 0 35px rgba(0,255,120,0.35);
+padding:20px;
+}
+
+.slider-track{
+display:flex;
+gap:20px;
+transition:transform 0.5s ease-in-out;
+}
+
+.slide{
+min-width:350px;
+height:550px;
+position:relative;
+border-radius:15px;
+overflow:hidden;
+}
+
+.slide video{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.slide .overlay{
+position:absolute;
+left:50%;
+top:50%;
+transform:translate(-50%,-50%);
+text-align:center;
+z-index:10;
+background:rgba(0,0,0,0.6);
+padding:25px;
+border-radius:12px;
+width:85%;
+}
+
+.slide .overlay h3{
+font-size:28px;
+color:#a8ffb0;
+margin-bottom:8px;
+}
+
+.slide .overlay p{
+font-size:18px;
+color:#9cff9c;
+}
+
+.scroll-btn{
+position:absolute;
+top:50%;
+transform:translateY(-50%);
+background:rgba(124,252,0,0.7);
+color:white;
+border:none;
+padding:18px 24px;
+cursor:pointer;
+font-size:28px;
+z-index:20;
+border-radius:12px;
+transition:0.3s;
+}
+
+.scroll-btn:hover{
+background:rgba(124,252,0,1);
+transform:translateY(-50%) scale(1.1);
+}
+
+.prev-btn{left:10px;}
+.next-btn{right:10px;}
+
+/* STATS */
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+gap:25px;
+margin:30px 0;
+}
+
+.stat-card{
+background:rgba(255,255,255,0.15);
+padding:30px;
+border-radius:15px;
+text-align:center;
+transition:0.4s;
+}
+
+.stat-card:hover{
+transform:translateY(-10px);
+background:rgba(124,252,0,0.3);
+}
+
+.stat-card .number{
+font-size:56px;
+color:#a8ffb0;
+font-weight:bold;
+}
+
+.stat-card .percent{
+font-size:48px;
+color:#9cff9c;
+font-weight:bold;
+}
+
+.stat-card .label{
+font-size:18px;
+margin-top:10px;
+color:white;
+}
+
+/* GRID CARDS */
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+margin:30px 0;
+}
+
+.card{
+background:rgba(255,255,255,0.12);
+padding:25px;
+border-radius:15px;
+text-align:center;
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+background:rgba(124,252,0,0.3);
+}
+
+.card h3{
+color:#98ff98;
+font-size:22px;
+margin-bottom:10px;
+}
+
+.card p{
+font-size:16px;
+line-height:1.5;
+}
+
+/* TIMELINE */
+.timeline{
+margin:30px 0;
+}
+
+.week{
+background:rgba(255,255,255,0.1);
+padding:25px;
+border-radius:15px;
+margin:15px 0;
+border-left:5px solid #128c7e;
+transition:0.3s;
+}
+
+.week:hover{
+background:rgba(124,252,0,0.2);
+transform:translateX(10px);
+}
+
+.week .title{
+font-size:22px;
+color:#a8ffb0;
+margin-bottom:10px;
+font-weight:bold;
+}
+
+.week .desc{
+font-size:17px;
+line-height:1.6;
+}
+
+.week .output{
+font-size:16px;
+color:#9cff9c;
+margin-top:10px;
+font-style:italic;
+}
+
+/* TREE SPECIES */
+.species{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+margin:30px 0;
+}
+
+.species-card{
+background:rgba(255,255,255,0.12);
+padding:25px;
+border-radius:15px;
+transition:0.4s;
+}
+
+.species-card:hover{
+transform:scale(1.05);
+background:rgba(124,252,0,0.25);
+}
+
+.species-card .name{
+font-size:26px;
+color:#a8ffb0;
+font-weight:bold;
+}
+
+.species-card .latin{
+font-size:18px;
+color:#9cff9c;
+font-style:italic;
+margin:5px 0;
+}
+
+.species-card .use{
+font-size:16px;
+margin-top:10px;
+}
+
+/* PHOTO GALLERY (REPO UPLOAD READY - NO UPLOAD BUTTONS) */
+.gallery-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:20px;
+margin:30px 0;
+}
+
+.gallery-item{
+background:rgba(255,255,255,0.12);
+padding:20px;
+border-radius:15px;
+transition:0.4s;
+}
+
+.gallery-item:hover{
+transform:translateY(-8px);
+background:rgba(124,252,0,0.25);
+}
+
+.gallery-item .img-placeholder{
+width:100%;
+height:240px;
+border-radius:12px;
+overflow:hidden;
+margin-bottom:15px;
+background:linear-gradient(45deg, #1a5c35, #2d7a4a);
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.gallery-item .img-placeholder img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+.gallery-item .img-placeholder img:not([src]), .gallery-item .img-placeholder img[src=""]{
+display:none;
+}
+
+.gallery-item .title{
+font-size:20px;
+color:#a8ffb0;
+font-weight:bold;
+margin-bottom:8px;
+}
+
+.gallery-item .desc{
+font-size:16px;
+line-height:1.5;
+}
+
+/* LOCATION MAP (STATIC IMAGE - NO GOOGLE MAPS) */
+.location-map{
+width:90%;
+margin:40px auto;
+background:rgba(255,255,255,0.1);
+padding:35px;
+border-radius:20px;
+text-align:center;
+}
+
+.location-map .map-image{
+width:100%;
+max-width:700px;
+height:400px;
+background:linear-gradient(45deg, #1a5c35, #2d7a4a);
+border-radius:15px;
+display:flex;
+align-items:center;
+justify-content:center;
+margin:20px auto;
+overflow:hidden;
+}
+
+.location-map .map-image img{
+width:100%;
+height:100%;
+object-fit:cover;
+display:block;
+}
+
+.location-map .location-text{
+font-size:22px;
+color:#a8ffb0;
+font-weight:bold;
+margin-top:15px;
+}
+
+/* TEAM */
+.team-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:25px;
+margin:30px 0;
+}
+
+.team-card{
+background:rgba(255,255,255,0.15);
+padding:25px;
+border-radius:15px;
+text-align:center;
+transition:0.4s;
+}
+
+.team-card:hover{
+transform:translateY(-8px);
+background:rgba(124,252,0,0.3);
+}
+
+.team-card .name{
+font-size:22px;
+color:#a8ffb0;
+font-weight:bold;
+}
+
+.team-card .roll{
+font-size:16px;
+color:#9cff9c;
+margin:5px 0;
+}
+
+.team-card .role{
+font-size:16px;
+margin-top:10px;
+padding:8px 15px;
+background:rgba(124,252,0,0.4);
+border-radius:8px;
+display:inline-block;
+}
+
+/* FOOTER */
+footer{
+text-align:center;
+padding:40px 20px;
+background:#083923;
+margin-top:50px;
+}
+
+footer p{
+font-size:18px;
+margin:8px 0;
+}
+
+footer .college{
+font-size:20px;
+color:#98ff98;
+font-weight:bold;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+.hero h1{font-size:36px;}
+.hero p{font-size:18px;}
+.section h2{font-size:28px;}
+.stat-card .number{font-size:42px;}
+.stat-card .percent{font-size:38px;}
+.slide{min-width:280px;height:400px;}
+.gallery-grid{grid-template-columns:1fr;}
+.location-map .map-image{height:300px;}
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+<h1>🌱 Tree Plantation Drives</h1>
+<p>CSP 2025-2026</p>
+<p class="dept">GATES INSTITUTE OF TECHNOLOGY | ECE DEPARTMENT</p>
+</div>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+<a href="#about">About</a>
+<a href="#video">Videos</a>
+<a href="#survey">Survey</a>
+<a href="#objectives">Objectives</a>
+<a href="#techniques">Techniques</a>
+<a href="#gallery">Gallery</a>
+<a href="#location">Location</a>
+<a href="#team">Team</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- ABOUT -->
+<section class="section" id="about">
+<h2>🌍 Planning of the Plantation Drives</h2>
+<p>
+Tree plantation is one of the most effective and sustainable methods of protecting the environment. Trees help reduce pollution, improve biodiversity, prevent soil erosion, conserve water resources, and combat climate change.
+</p>
+<p>
+This Community Service Project focuses on planning plantation drives and creating environmental awareness among the people of **Kotha Peta**.
+</p>
+
+<div class="btn-group">
+<a class="btn" href="#survey">Explore Project</a>
+<a class="btn" href="#techniques">Learn About Plantation</a>
+<a class="btn" href="#gallery">View Gallery</a>
+</div>
+</section>
+
+<!-- VIDEO SCROLLING SECTION -->
+<section class="video-gallery" id="video">
+<h2>🎥 Plantation Highlights (Video Scroll)</h2>
+
+<div class="slider">
+<button class="scroll-btn prev-btn" onclick="scrollLeft()">&#8592;</button>
+<button class="scroll-btn next-btn" onclick="scrollRight()">&#8594;</button>
+
+<div class="slider-track" id="track">
+
+<div class="slide">
+<video src="videos/video1.mp4" autoplay muted loop onerror="this.style.display='none'"></video>
+<div class="overlay">
+<h3>🌿 Plantation Day 1</h3>
+<p>Village Survey & Awareness</p>
+</div>
+</div>
+
+<div class="slide">
+<video src="videos/video2.mp4" autoplay muted loop onerror="this.style.display='none'"></video>
+<div class="overlay">
+<h3>🌱 Plantation Day 2</h3>
+<p>Nelagonda Field Visit</p>
+</div>
+</div>
+
+<div class="slide">
+<video src="videos/video3.mp4" autoplay muted loop onerror="this.style.display='none'"></video>
+<div class="overlay">
+<h3>🌳 Plantation Day 3</h3>
+<p>Kotha Peta Plantation</p>
+</div>
+</div>
+
+<div class="slide">
+<video src="videos/video4.mp4" autoplay muted loop onerror="this.style.display='none'"></video>
+<div class="overlay">
+<h3>🌿 Plantation Day 4</h3>
+<p>Community Participation</p>
+</div>
+</div>
+
+<div class="slide">
+<video src="videos/video5.mp4" autoplay muted loop onerror="this.style.display='none'"></video>
+<div class="overlay">
+<h3>🌱 Plantation Day 5</h3>
+<p>Sapling Plantation Activity</p>
+</div>
+</div>
+
+<div class="slide">
+<video src="videos/video6.mp4" autoplay muted loop onerror="this.style.display='none'"></video>
+<div class="overlay">
+<h3>🌳 Plantation Day 6</h3>
+<p>Monitoring & Maintenance</p>
+</div>
+</div>
+
+<div class="slide">
+<video src="videos/video7.mp4" autoplay muted loop onerror="this.style.display='none'"></video>
+<div class="overlay">
+<h3>🌿 Plantation Day 7</h3>
+<p>Project Documentation</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- SURVEY -->
+<section class="section" id="survey">
+<h2>📊 Kothapeta Village Survey</h2>
+<p>65+ villagers participated in the environmental awareness survey.</p>
+
+<div class="stats">
+<div class="stat-card">
+<div class="number">65+</div>
+<div class="label">Total Surveyed</div>
+</div>
+<div class="stat-card">
+<div class="percent">94%</div>
+<div class="label">Need More Trees</div>
+</div>
+<div class="stat-card">
+<div class="percent">89%</div>
+<div class="label">Ready to Join</div>
+</div>
+<div class="stat-card">
+<div class="percent">85%</div>
+<div class="label">Environmental Awareness</div>
+</div>
+</div>
+</section>
+
+<!-- OBJECTIVES -->
+<section class="section" id="objectives">
+<h2>🎯 Project Objectives</h2>
+<p>Clear goals for a greener Kotha Peta</p>
+
+<div class="grid">
+<div class="card"><h3>🌿 Awareness</h3><p>Promote environmental awareness among village residents.</p></div>
+<div class="card"><h3>👥 Participation</h3><p>Encourage community participation in plantation activities.</p></div>
+<div class="card"><h3>📚 Techniques</h3><p>Study proper plantation techniques and care practices.</p></div>
+<div class="card"><h3>🌱 Nursery</h3><p>Understand nursery management for healthy saplings.</p></div>
+<div class="card"><h3>💚 Greenery</h3><p>Improve village greenery and public spaces.</p></div>
+<div class="card"><h3>💨 Pollution</h3><p>Reduce environmental pollution through green cover.</p></div>
+<div class="card"><h3>🦋 Biodiversity</h3><p>Increase biodiversity with native and useful tree species.</p></div>
+<div class="card"><h3>♻️ Sustainability</h3><p>Support sustainable development and long-term care.</p></div>
+</div>
+</section>
+
+<!-- TECHNIQUES -->
+<section class="section" id="techniques">
+<h2>🛠️ Plantation Techniques</h2>
+<p>A practical timeline from site selection to maintenance</p>
+
+<div class="timeline">
+<div class="week"><div class="title">01. Site Selection</div><div class="desc">Choose open, safe, accessible areas with long-term protection potential.</div></div>
+<div class="week"><div class="title">02. Soil Assessment</div><div class="desc">Study texture, drainage, fertility, and local conditions before planting.</div></div>
+<div class="week"><div class="title">03. Land Preparation</div><div class="desc">Clear waste, mark locations, and prepare the ground for saplings.</div></div>
+<div class="week"><div class="title">04. Pit Digging</div><div class="desc">Dig pits of proper size and mix soil with compost where needed.</div></div>
+<div class="week"><div class="title">05. Seedling Selection</div><div class="desc">Select healthy native saplings with strong stems and roots.</div></div>
+<div class="week"><div class="title">06. Plantation Process</div><div class="desc">Place saplings carefully, fill soil, press gently, and water immediately.</div></div>
+<div class="week"><div class="title">07. Watering Methods</div><div class="desc">Use scheduled watering, mulch, and water-saving techniques.</div></div>
+<div class="week"><div class="title">08. Protection Measures</div><div class="desc">Install guards and protect saplings from grazing and damage.</div></div>
+<div class="week"><div class="title">09. Monitoring</div><div class="desc">Check survival, growth, water needs, and maintenance regularly.</div></div>
+</div>
+</section>
+
+<!-- PHOTO GALLERY (REPO UPLOAD READY) -->
+<section class="section" id="gallery">
+<h2>📸 Photo Gallery</h2>
+<p>Project moments from Kotha Peta plantation drives</p>
+
+<div class="gallery-grid">
+
+<div class="gallery-item">
+<div class="img-placeholder">
+<img src="images/photo1.jpg" alt="Plantation Awareness Program" onerror="this.style.display='none'">
+</div>
+<div class="title">Plantation Awareness Program</div>
+<div class="desc">Explaining CSP purpose in Kotha Peta.</div>
+</div>
+
+<div class="gallery-item">
+<div class="img-placeholder">
+<img src="images/photo2.jpg" alt="Kotha Peta Field Visit" onerror="this.style.display='none'">
+</div>
+<div class="title">Kotha Peta Field Visit</div>
+<div class="desc">Surveying the selected site.</div>
+</div>
+
+<div class="gallery-item">
+<div class="img-placeholder">
+<img src="images/photo3.jpg" alt="Community Interaction" onerror="this.style.display='none'">
+</div>
+<div class="title">Community Interaction</div>
+<div class="desc">Residents participated in awareness.</div>
+</div>
+
+<div class="gallery-item">
+<div class="img-placeholder">
+<img src="images/photo4.jpg" alt="Team Field Observation" onerror="this.style.display='none'">
+</div>
+<div class="title">Team Field Observation</div>
+<div class="desc">Studying field conditions.</div>
+</div>
+
+<div class="gallery-item">
+<div class="img-placeholder">
+<img src="images/photo5.jpg" alt="Sapling Plantation Activity" onerror="this.style.display='none'">
+</div>
+<div class="title">Sapling Plantation Activity</div>
+<div class="desc">Planting sapling at selected location.</div>
+</div>
+
+<div class="gallery-item">
+<div class="img-placeholder">
+<img src="images/photo6.jpg" alt="Resident Awareness Discussion" onerror="this.style.display='none'">
+</div>
+<div class="title">Resident Awareness Discussion</div>
+<div class="desc">Encouraging local care.</div>
+</div>
+
+<div class="gallery-item">
+<div class="img-placeholder">
+<img src="images/photo7.jpg" alt="Environmental Assessment" onerror="this.style.display='none'">
+</div>
+<div class="title">Environmental Assessment</div>
+<div class="desc">Checking site conditions.</div>
+</div>
+
+<div class="gallery-item">
+<div class="img-placeholder">
+<img src="images/photo8.jpg" alt="Project Documentation" onerror="this.style.display='none'">
+</div>
+<div class="title">Project Documentation</div>
+<div class="desc">Collecting visual proof.</div>
+</div>
+
+<div class="gallery-item">
+<div class="img-placeholder">
+<img src="images/photo9.jpg" alt="Community Participation" onerror="this.style.display='none'">
+</div>
+<div class="title">Community Participation</div>
+<div class="desc">Building shared responsibility.</div>
+</div>
+
+<div class="gallery-item">
+<div class="img-placeholder">
+<img src="images/photo10.jpg" alt="Plantation Planning Review" onerror="this.style.display='none'">
+</div>
+<div class="title">Plantation Planning Review</div>
+<div class="desc">Planning spacing & maintenance.</div>
+</div>
+
+</div>
+</section>
+
+<!-- LOCATION MAP (STATIC IMAGE) -->
+<section class="location-map" id="location">
+<h2>📍 Project Location</h2>
+
+<div class="map-image">
+<img src="images/kothapeta-map.jpg" alt="Kotha Peta Location Map" onerror="this.style.display='none'">
+</div>
+
+<div class="location-text">
+📌 Kotha Peta, Gooty, Ananthapuram District, Andhra Pradesh
+</div>
+</section>
+
+<!-- TEAM -->
+<section class="section" id="team">
+<h2>👥 Team Members</h2>
+
+<div class="team-grid">
+<div class="team-card">
+<div class="name">B. Manikanta</div>
+<div class="roll">24F21A0493</div>
+<div class="role">Team Leader</div>
+</div>
+<div class="team-card">
+<div class="name">B. Nandhini</div>
+<div class="roll">24F21A04A8</div>
+<div class="role">Team Member</div>
+</div>
+<div class="team-card">
+<div class="name">S. Mohammed Mueez</div>
+<div class="roll">24F21A0499</div>
+<div class="role">Team Member</div>
+</div>
+<div class="team-card">
+<div class="name">M. Lohith</div>
+<div class="roll">24F21A0481</div>
+<div class="role">Team Member</div>
+</div>
+<div class="team-card">
+<div class="name">B. Raghavendra</div>
+<div class="roll">24F21A04C6</div>
+<div class="role">Team Member</div>
+</div>
+</div>
+</section>
+
+<!-- FACULTY & CONTACT -->
+<section class="section">
+<h2>👨‍🏫 Faculty & Contact</h2>
+
+<div class="grid">
+<div class="card"><h3>📚 Project Guide</h3><p>Rangeswari Madam</p></div>
+<div class="card"><h3>👨‍🏫 CSP In-Charge</h3><p>J. Shiva Prasad Sir</p></div>
+<div class="card"><h3>🏘️ Village</h3><p>Kotha Peta, Gooty</p></div>
+<div class="card"><h3>📩 Email</h3><p>csp.treeplantation@example.com</p></div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+<p class="college">🌱 GATES INSTITUTE OF TECHNOLOGY | ECE DEPARTMENT</p>
+<p>🌿 Tree Plantation Drives - CSP 2025-2026</p>
+<p>📍 Kotha Peta, Gooty, Ananthapuram District</p>
+<p>💚 Plant Trees • Protect Future</p>
+</footer>
+
+<!-- FALLING LEAVES SCRIPT -->
+<script>
+function createLeaf() {
+    const leaf = document.createElement('div');
+    leaf.className = 'leaf';
+    leaf.style.left = Math.random() * 100 + '%';
+    leaf.style.animationDuration = (6 + Math.random() * 6) + 's';
+    leaf.style.transform = 'scale(' + (0.8 + Math.random() * 0.6) + ')';
+    document.body.appendChild(leaf);
+    setTimeout(() => { leaf.remove(); }, 12000);
+}
+setInterval(createLeaf, 250);
+
+/* VIDEO SCROLL SCRIPT */
+let track = document.getElementById('track');
+let currentIndex = 0;
+
+function scrollLeft() {
+    if (currentIndex > 0) {
+        currentIndex--;
+        updatePosition();
+   
